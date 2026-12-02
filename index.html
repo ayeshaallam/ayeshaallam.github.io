@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayesha Allam · AI Developer</title>
+<meta name="description" content="Ayesha Allam: AI developer working on RAG, OKF and LLM applications. CS undergrad, graduating Sept 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, competent: a maker who codes and crochets
+   IDEA: a crochet pattern card; sections joined by a running yarn stitch
+   PICTURE: an original amigurumi robot holding a hook, tied to a yarn ball
+   COLOUR and TYPE: periwinkle field, deep ink, coral yarn; Fredoka + Nunito
+   LAYOUT: hero poster band, then calm stitched cards, full-width bands */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fffaf6,#121829);--field:light-dark(#c8d8f4,#1f2b4a);--ink:light-dark(#1d2541,#eef1fb);
+ --soft:light-dark(#4a5373,#b7bfd9);--card:light-dark(#ffffff,#1a2340);--line:light-dark(#1d254126,#eef1fb26);
+ --coral:#ff6f61;--coralInk:light-dark(#c8402f,#ff9a8f);--sky:#9fe3ff;--wool:light-dark(#fdf8f2,#f3ece3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}h3{font-size:21px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 28px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--field) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{font-family:Fredoka;font-weight:600;font-size:20px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--coralInk)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--card)}
+/* hero */
+.hero{background:var(--field);padding-bottom:clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hi{font-family:Fredoka;font-size:20px;color:var(--coralInk);margin:0 0 6px}
+.tag{font-size:clamp(18px,2vw,21px);margin:18px 0 26px;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;padding:0;list-style:none}
+.chips li{background:var(--card);border:2px dashed var(--line);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.pfp{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.pfp svg,.pfp img{width:100%;height:100%;display:block}
+.pfp img{border-radius:50%;object-fit:cover;border:6px dashed var(--coral);padding:6px;background:var(--card)}
+/* stitched section divider */
+.stitch{height:14px;background:repeating-linear-gradient(90deg,var(--coral) 0 18px,transparent 18px 30px);background-size:30px 4px;background-repeat:repeat-x;background-position:center;opacity:.8}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;padding:26px;border:2px dashed var(--line);position:relative}
+.card p{color:var(--soft);margin:8px 0 0}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--field);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:28px;height:28px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.facts li{display:flex;gap:14px;align-items:baseline;background:var(--card);border-radius:18px;padding:14px 18px;border:2px dashed var(--line)}
+.facts b{font-family:Fredoka;font-weight:600;min-width:7.5em;color:var(--coralInk)}
+/* projects */
+.proj{display:flex;flex-direction:column}
+.proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px;padding:0;list-style:none}
+.proj .stack li{font-size:13px;font-weight:700;background:var(--field);padding:3px 10px;border-radius:99px}
+.proj a{margin-top:auto;font-weight:700;text-decoration-color:var(--coral);text-underline-offset:4px;text-decoration-thickness:2px}
+.note{font-size:13.5px;color:var(--soft);margin-top:18px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.skills ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{border:2px solid var(--line);border-radius:12px;padding:5px 12px;font-weight:600;font-size:15px}
+/* crochet */
+.crochet{background:var(--field)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.sw{aspect-ratio:4/3;border-radius:24px;display:flex;align-items:flex-end;padding:16px;font-weight:700;position:relative;overflow:hidden;color:#1d2541}
+.sw span{background:#fffaf6;border-radius:99px;padding:4px 12px;font-size:14px;position:relative}
+.sw1{background:repeating-linear-gradient(45deg,#ffb3a9 0 10px,#ffd2cb 10px 20px)}
+.sw2{background:radial-gradient(circle,#fff6d6 0 18%,#9fe3ff 18% 36%,#ff8f80 36% 54%,#c8d8f4 54% 72%,#fffaf6 72%)}
+.sw3{background:repeating-linear-gradient(0deg,#b9e4c9 0 8px,#e3f6ea 8px 16px),#b9e4c9}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px dashed var(--coral);display:grid;gap:22px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-36px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--coral);border:4px solid var(--bg)}
+.tl small{color:var(--soft);font-weight:700}
+/* contact */
+.contact{text-align:center}
+.contact .btns{justify-content:center;margin-top:8px}
+footer{padding:28px max(5vw,18px);text-align:center;color:var(--soft);font-size:14px;border-top:2px dashed var(--line)}
+@media(max-width:820px){.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}.pfp{max-width:340px;order:-1}}
+@media(max-width:600px){.links{display:none}.facts li{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 4s ease-in-out infinite;transform-origin:200px 330px}@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}.btn{transition:transform .15s}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top">ayesha<span>.</span>allam</a>
+  <div class="links">
+   <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="hi">Hi, I'm</p>
+   <h1>Ayesha Allam</h1>
+   <p class="tag">AI developer building retrieval systems and LLM tools, one careful stitch at a time.</p>
+   <ul class="chips"><li>RAG</li><li>OKF</li><li>LLM apps</li><li>CS ’27</li></ul>
+   <div class="btns">
+    <a class="btn main" href="#projects">See my work</a>
+    <a class="btn" href="https://github.com/ayeshaallam" target="_blank" rel="noopener">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+     GitHub</a>
+   </div>
+  </div>
+
+  <!-- PROFILE PICTURE
+       To use your own photo: put it next to this file as pfp.jpg and replace
+       the whole <svg>…</svg> below with:  <img src="pfp.jpg" alt="Ayesha Allam">  -->
+  <div class="pfp">
+   <img src="pfp.jpg" alt="Ayesha Allam" width="460" height="460">
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <h2>About me</h2>
+   <p class="lead">I'm a Computer Science undergrad who loves making things, whether that's an AI pipeline or a granny square. Most of my work is in retrieval-augmented generation (RAG), OKF and practical AI tools that help people find and use information.</p>
+   <p class="lead">I like problems where careful engineering meets a little creativity. Crochet taught me patience, pattern-reading and debugging one row at a time, and it turns out that helps with code too.</p>
+  </div>
+  <ul class="facts">
+   <li><b>Studying</b><span>BS Computer Science</span></li>
+   <li><b>Graduating</b><span>September 2027</span></li>
+   <li><b>Focus</b><span>RAG · OKF · LLM applications</span></li>
+   <li><b>Off-screen</b><span>Crochet, yarn hoarding, making cute things</span></li>
+  </ul>
+ </div>
+</section>
+
+<div class="stitch" aria-hidden="true"></div>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>What I work on</h2>
+  <p class="lead">The areas I spend most of my time building in.</p>
+  <div class="grid">
+   <article class="card">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg></div>
+    <h3>Retrieval-augmented generation</h3>
+    <p>Pipelines that ground LLM answers in real documents: chunking, embeddings, vector search, reranking and answer evaluation.</p>
+   </article>
+   <article class="card">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <h3>OKF</h3>
+    <p>Building and structuring knowledge so AI systems can work with it reliably.</p>
+   </article>
+   <article class="card">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="4"/><path d="M9 11v2M15 11v2M12 3v3"/></svg></div>
+    <h3>LLM apps &amp; agents</h3>
+    <p>Turning models into useful tools, with prompts, tool use and simple interfaces people actually enjoy using.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:0">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">A few things I've built. More on my GitHub.</p>
+  <div class="grid" id="projGrid"></div>
+  <p class="note">Sample projects shown — replace them with your real repos in the <code>projects</code> list at the bottom of this file.</p>
+ </div>
+</section>
+
+<div class="stitch" aria-hidden="true"></div>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>Skills &amp; tools</h2>
+  <p class="lead">What I reach for when building.</p>
+  <div class="skills" id="skillGrid"></div>
+ </div>
+</section>
+
+
+<section class="band" id="education">
+ <div class="wrap about">
+  <div>
+   <h2>Education</h2>
+   <p class="lead">Learning the foundations, then building on top of them.</p>
+  </div>
+  <ol class="tl">
+   <li><small>Expected Sept 2027</small><h3>BS Computer Science</h3><p class="lead" style="margin:4px 0 0">Coursework in data structures, algorithms, machine learning and databases.</p></li>
+   <li><small>Ongoing</small><h3>Self-directed AI work</h3><p class="lead" style="margin:4px 0 0">Building RAG and OKF projects outside class and sharing them on GitHub.</p></li>
+  </ol>
+ </div>
+</section>
+
+<div class="stitch" aria-hidden="true"></div>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Let's make something</h2>
+  <p class="lead" style="margin-inline:auto">Open to internships, research and collaborations in AI. The best way to reach me is below.</p>
+  <div class="btns">
+   <a class="btn main" href="https://github.com/ayeshaallam" target="_blank" rel="noopener">github.com/ayeshaallam</a>
+   <!-- Add more, e.g.:
+   <a class="btn" href="mailto:you@email.com">you@email.com</a>
+   <a class="btn" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a> -->
+  </div>
+ </div>
+</section>
+
+<footer>Made with code &amp; yarn by Ayesha Allam · <span id="yr"></span></footer>
+
+<script>
+{
+ const projects = [
+  {t:"Lecture notes Q&A", d:"Ask questions across course PDFs and get answers that cite the exact page they came from.", s:["Python","LangChain","FAISS","Streamlit"], u:"https://github.com/ayeshaallam"},
+  {t:"Chunking playground", d:"Compare chunk sizes, overlaps and embedding models side by side to see which retrieves best.", s:["Python","Sentence-Transformers","Pandas"], u:"https://github.com/ayeshaallam"},
+  {t:"OKF project", d:"A project from my OKF work: describe the problem, the approach and what you learned.", s:["Python","LLMs"], u:"https://github.com/ayeshaallam"}
+ ];
+ const skills = [
+  {g:"AI & ML", i:["RAG","LLMs","Embeddings","Vector search","Prompt engineering","OKF"]},
+  {g:"Languages", i:["Python","JavaScript","SQL"]},
+  {g:"Tools", i:["Git & GitHub","LangChain","Hugging Face","Jupyter"]}
+ ];
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ document.getElementById("projGrid").innerHTML = projects.map(p =>
+  `<article class="card proj"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul class="stack">${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a href="${esc(p.u)}" target="_blank" rel="noopener">View on GitHub →</a></article>`).join("");
+ document.getElementById("skillGrid").innerHTML = skills.map(k =>
+  `<div class="card"><h3>${esc(k.g)}</h3><ul>${k.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
